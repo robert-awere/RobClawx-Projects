@@ -33,7 +33,7 @@ export const CATEGORY_LABELS: Record<Category, string> = {
   audio: 'Audio & Speech',
 };
 
-export const LAST_UPDATED = '2026-11-27';
+export const LAST_UPDATED = '2026-12-01';
 
 export const MODELS: AIModel[] = [
   // ── Anthropic ───────────────────────────────────────────
@@ -209,13 +209,13 @@ export const MODELS: AIModel[] = [
     released: '2025-11',
     context: 400000,
     pricing: { input: 0.05, output: 0.4 },
-    tagline: 'Ultra-low-cost routing model',
+    tagline: 'Deprecated routing model; migrate to GPT-6 Luna',
     description:
-      'A very low-cost, high-throughput small model — the fastest in OpenAI\'s lineup. Suited to classification, extraction, and first-pass screening; the first hop in most multi-model routing architectures.',
+      'A very low-cost, high-throughput small model for classification, extraction, and first-pass screening. OpenAI has deprecated it: API shutdown is December 11, 2026, with GPT-6 Luna as the recommended replacement. New routing work should start on Luna.',
     strengths: ['Extremely low cost', 'Extremely low latency', 'Built for large batch workloads'],
-    weaknesses: ['Limited complex reasoning', 'Not suited to long-horizon agent tasks'],
+    weaknesses: ['Deprecated; API shutdown December 11, 2026', 'Limited complex reasoning', 'Not suited to long-horizon agent tasks'],
     bestFor: ['Classification', 'Intent detection', 'Routing', 'High-frequency calls'],
-    website: 'https://openai.com',
+    website: 'https://developers.openai.com/api/docs/deprecations',
   },
 
   // ── Google ──────────────────────────────────────────────
@@ -250,12 +250,12 @@ export const MODELS: AIModel[] = [
     released: '2026-10',
     context: 1000000,
     contextLabel: '1M',
-    pricing: { input: 2, output: 10 },
+    pricing: { input: 4, output: 20 },
     tagline: 'Google\'s public frontier tier for the hardest long-horizon work',
     description:
-      'Google made Carbon available to all paying Gemini API developers on November 10. Independent Artificial Analysis testing scores it 60 on Intelligence Index v5.0.1, still above Hydrogen\'s 54, but Google positions the more token-intensive model for unusually difficult coding, science, cybersecurity, and long-horizon reasoning. Its introductory $2/$10 rate rises to $4/$20 on December 1.',
+      'Google made Carbon available to all paying Gemini API developers on November 10. Independent Artificial Analysis testing scores it 60 on Intelligence Index v5.0.1, still above Hydrogen\'s 54, but Google positions the more token-intensive model for unusually difficult coding, science, cybersecurity, and long-horizon reasoning. Its introductory $2/$10 rate ended November 30; it now costs $4/$20, above Gemini 4 Neon\'s $3/$15 even though Neon scores higher on the same index.',
     strengths: ['AA Intelligence Index v5 score of 60', 'Strong long-horizon coding and scientific reasoning', '1M multimodal context', 'Now available on the paid Gemini API'],
-    weaknesses: ['Price doubles to $4/$20 on December 1', 'More token-intensive than Argon or Hydrogen', 'Very verbose in independent testing', 'Cyber and alignment comparisons remain partly vendor-run'],
+    weaknesses: ['Now $4/$20, more than higher-scoring Gemini 4 Neon', 'More token-intensive than Argon or Hydrogen', 'Very verbose in independent testing', 'Cyber and alignment comparisons remain partly vendor-run'],
     bestFor: ['Hardest long-horizon coding', 'Defensive cybersecurity evaluation', 'Complex scientific reasoning', 'High-value multimodal agent workflows'],
     benchmark: { label: 'AA Intelligence Index v5.0.1', score: '60' },
     website: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/',
@@ -292,12 +292,12 @@ export const MODELS: AIModel[] = [
     released: '2026-09',
     context: 1048576,
     contextLabel: '1M unified',
-    pricing: { input: 2, output: 10 },
+    pricing: { input: 4, output: 20 },
     tagline: 'Generally available frontier reasoning with long-decode support',
     description:
-      'Google made Argon generally available through the stable Gemini API on October 13. The official model page specifies a 1,048,576-token unified input-output window, 65,536 synchronous output by default, and long decode up to the full window. Independent Artificial Analysis testing scores high effort at 53, matching GPT-6 Astra, while measuring a 15% hallucination rate and heavy output-token use. Introductory $2/$10 pricing ends November 30.',
+      'Google made Argon generally available through the stable Gemini API on October 13. The official model page specifies a 1,048,576-token unified input-output window, 65,536 synchronous output by default, and long decode up to the full window. Independent Artificial Analysis testing scores high effort at 53, matching GPT-6 Astra, while measuring a 15% hallucination rate and heavy output-token use. Introductory $2/$10 pricing ended November 30; it now costs $4/$20, the same as Carbon and above Neon and Hydrogen.',
     strengths: ['AA Intelligence Index 53', 'Stable Gemini API availability', '1M unified context with optional long decode', '95% cached-input discount at launch'],
-    weaknesses: ['Price doubles to $4/$20 on December 1', 'Long decode is required above the 65,536-token synchronous limit', 'Used about 62K output tokens per AA task', 'Implicit caching only'],
+    weaknesses: ['Now $4/$20, above higher-scoring Neon and Hydrogen', 'Long decode is required above the 65,536-token synchronous limit', 'Used about 62K output tokens per AA task', 'Implicit caching only'],
     bestFor: ['Long-horizon coding', 'Complex enterprise workflows', 'Multimodal research', 'Defensive cybersecurity'],
     benchmark: { label: 'AA Intelligence Index v4.3.2', score: '53' },
     website: 'https://ai.google.dev/gemini-api/docs/models/gemini-4-argon',
@@ -358,7 +358,7 @@ export const MODELS: AIModel[] = [
     description:
       'The volume floor of the Gemini API: $0.25/$1.50 with a full 1M window — 3–4x cheaper than Claude Haiku 4.5. Built for classification, extraction, and summarization at scale.',
     strengths: ['Rock-bottom price', '1M context', 'High throughput'],
-    weaknesses: ['Light tasks only'],
+    weaknesses: ['Light tasks only', 'Deprecated; Google recommends Gemini 3.5 Flash-Lite and lists May 7, 2027 as the earliest shutdown'],
     bestFor: ['Classification and labeling', 'Routing', 'Summarization and extraction'],
     website: 'https://deepmind.google',
   },
