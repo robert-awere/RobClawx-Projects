@@ -33,7 +33,7 @@ export const CATEGORY_LABELS: Record<Category, string> = {
   audio: 'Audio & Speech',
 };
 
-export const LAST_UPDATED = '2026-12-01';
+export const LAST_UPDATED = '2026-12-04';
 
 export const MODELS: AIModel[] = [
   // ── Anthropic ───────────────────────────────────────────
@@ -502,6 +502,27 @@ export const MODELS: AIModel[] = [
 
   // ── Zhipu ───────────────────────────────────────────────
   {
+    id: 'glm-5-4',
+    name: 'GLM-5.4',
+    provider: 'Zhipu AI',
+    providerColor: '#2f4ae0',
+    category: ['language', 'reasoning', 'coding', 'multimodal'],
+    openWeight: false,
+    released: '2026-12',
+    context: 1000000,
+    pricing: { input: 1.4, output: 4.4 },
+    params: '750B-scale Loop Transformer',
+    tagline: 'A ten-point GLM upgrade at an unchanged price, with weights still pending',
+    description:
+      'Z.ai opened the API for its first Loop Transformer flagship on December 2, reusing a block of GLM-5 layers twice instead of adding parameters. It keeps GLM-5.3\'s $1.40/$4.40 rate and 1M context while adding image and video input. Independent Artificial Analysis testing scores max effort at 42 on Intelligence Index v5.0.2, ten points above GLM-5.3. Z.ai has promised weights but published no date, so the model is API-only for now.',
+    strengths: ['AA Intelligence Index v5.0.2 score of 42', 'Unchanged $1.40/$4.40 pricing', '1M context with image and video input', 'Also served on Mistral\'s European endpoints'],
+    weaknesses: ['Weights promised but not yet published', 'Z.ai says it can get caught in overly long thinking loops', 'No independent cost-per-task figure verified yet', 'Trails Kimi K3.1 Pro on the same index'],
+    bestFor: ['Cost-sensitive coding agents', 'Long-horizon tool use', 'Multimodal document workflows', 'Teams planning a later self-hosted migration'],
+    benchmark: { label: 'AA Intelligence Index v5.0.2', score: '42' },
+    website: 'https://docs.z.ai/guides/llm/glm-5.4',
+    hot: true,
+  },
+  {
     id: 'glm-5-3',
     name: 'GLM-5.3',
     provider: 'Zhipu AI',
@@ -515,9 +536,9 @@ export const MODELS: AIModel[] = [
     license: 'GLM-5.3 License',
     tagline: 'Open-weight frontier coding without a price increase',
     description:
-      'Z.ai\'s post-trained successor to GLM-5.2 keeps the same 744B/40B-active base, 1M context, and $1.40/$4.40 API rate while materially improving coding and long-horizon work. Independent Artificial Analysis testing scores it 32 on the current Intelligence Index v5.0.2; its large output volume can reduce the apparent token-price advantage. Z.ai announced Loop Transformer successor GLM-5.4 on November 23 in its Coding Plan, ZCode, and chat apps, with API access and weights not yet released.',
+      'Z.ai\'s post-trained successor to GLM-5.2 keeps the same 744B/40B-active base, 1M context, and $1.40/$4.40 API rate while materially improving coding and long-horizon work. Independent Artificial Analysis testing scores it 32 on the current Intelligence Index v5.0.2; its large output volume can reduce the apparent token-price advantage. Its API successor GLM-5.4 launched December 2 at the same price and scores 42, so GLM-5.3 now matters mainly as the downloadable option until GLM-5.4 weights ship.',
     strengths: ['AA Intelligence Index v5.0.2 score of 32', '1M context', 'Open weights available', 'Strong long-horizon coding'],
-    weaknesses: ['Very verbose in independent testing', 'Text-only', 'GLM-5.4 successor announced; API and weights pending', 'Custom license needs review'],
+    weaknesses: ['Very verbose in independent testing', 'Text-only', 'GLM-5.4 API scores ten points higher at the same price', 'Custom license needs review'],
     bestFor: ['Open-weight frontier coding', 'Long-horizon agents', 'Tool orchestration', 'Self-hosted enterprise inference'],
     benchmark: { label: 'AA Intelligence Index v5.0.2', score: '32' },
     website: 'https://z.ai/blog/glm-5.3',
@@ -560,12 +581,35 @@ export const MODELS: AIModel[] = [
     params: '2.4T MoE / 71B active',
     tagline: 'A cheaper Qwen flagship with stronger coding and agent performance',
     description:
-      'Alibaba\'s November flagship replaces Qwen3.8-Max with native text, image, and video input, a 1M context window, and $1.50/$4.50 international pricing. Independent Artificial Analysis testing scores it 43, up nine points from the prior Max checkpoint, but measures 32 minutes and $3.27 per task with very high output-token use. The 2.4T/71B-active model is API-only; Alibaba says smaller Qwen4 weights will follow.',
+      'Alibaba\'s November flagship replaces Qwen3.8-Max with native text, image, and video input, a 1M context window, and $1.50/$4.50 international pricing. Independent Artificial Analysis testing scores it 43, up nine points from the prior Max checkpoint, but measures 32 minutes and $3.27 per task with very high output-token use. The 2.4T/71B-active model is API-only; the first smaller open-weight Qwen4 model, 35B-A3B, arrived December 3 under Apache 2.0.',
     strengths: ['AA Intelligence Index v5 score of 43', 'Preliminary #6 in Arena WebDev', '1M multimodal context', '$0.075 cached-input reads'],
     weaknesses: ['Very verbose and slow in independent testing', 'Closed weights', 'Trails the general-intelligence frontier', 'Vendor efficiency gains need workload-specific replication'],
     bestFor: ['Cost-sensitive coding agents', 'Multimodal document and video analysis', 'Frontend generation', 'Chinese-language business workflows'],
     benchmark: { label: 'AA Intelligence Index v5.0.1', score: '43' },
     website: 'https://www.alibabacloud.com/en/press-room/alibaba-unveils-qwen4-max',
+    hot: true,
+  },
+  {
+    id: 'qwen4-35b-a3b',
+    name: 'Qwen4-35B-A3B',
+    provider: 'Alibaba',
+    providerColor: '#e05500',
+    category: ['language', 'reasoning', 'coding', 'multimodal'],
+    openWeight: true,
+    released: '2026-12',
+    context: 1048576,
+    contextLabel: '1M',
+    pricing: { input: null, output: null },
+    params: '35B MoE / 3–4B active + 20B n-gram embeddings',
+    license: 'Apache 2.0',
+    tagline: 'A single-GPU Qwen4 with 1M context and Apache-2.0 weights',
+    description:
+      'Alibaba\'s first open-weight Qwen4 model combines a 35B MoE with about 3B to 4B active parameters per token, a separate 20B n-gram embedding table, and text, image, and video input across a native 1M-token window. Independent Artificial Analysis testing scores xhigh at 25, near much larger open models, while Hugging Face shipped day-one GGUF, MLX, vLLM, and SGLang support. Qwen\'s own benchmark table is vendor-reported.',
+    strengths: ['AA Intelligence Index v5.0.2 score of 25', 'Apache-2.0 weights', 'Runs on one GPU or a Mac with quantization', '1M multimodal context'],
+    weaknesses: ['Far below hosted frontier models', 'New hybrid architecture needs current runtimes', 'Can repeat without tuned sampling settings', 'Vendor benchmark table needs replication'],
+    bestFor: ['Local coding and agent experiments', 'Private multimodal document work', 'Fine-tuning', 'Edge and workstation deployment'],
+    benchmark: { label: 'AA Intelligence Index v5.0.2', score: '25 (xhigh)' },
+    website: 'https://huggingface.co/Qwen/Qwen4-35B-A3B',
     hot: true,
   },
   {
@@ -583,7 +627,7 @@ export const MODELS: AIModel[] = [
     description:
       'With 3.7-Max closed, the 3.6 line is Qwen\'s open-weight frontier: Apache 2.0, sizes from edge-friendly 35B-A3B up, and the strongest open CJK capability. The right Qwen when you need your own GPUs.',
     strengths: ['Apache 2.0 across sizes', 'Best open Chinese/CJK quality', 'Huge deployment ecosystem'],
-    weaknesses: ['A generation behind 3.7-Max', 'Agentic scores mid-pack'],
+    weaknesses: ['A generation behind 3.7-Max', 'Agentic scores mid-pack', 'Qwen4-35B-A3B is the newer Apache-2.0 option'],
     bestFor: ['Self-hosting', 'Fine-tuning', 'CJK products on owned infra'],
     website: 'https://qwen.ai',
   },
@@ -718,6 +762,31 @@ export const MODELS: AIModel[] = [
     weaknesses: ['Now clearly behind GLM-5.2 and DeepSeek V4 on benchmarks', 'License caps use above 700M MAU'],
     bestFor: ['Private deployment', 'Fine-tuning', 'Data-sensitive industries'],
     website: 'https://ai.meta.com',
+  },
+
+  // ── Amazon ──────────────────────────────────────────────
+  {
+    id: 'amazon-ergo',
+    name: 'Amazon Ergo',
+    provider: 'Amazon',
+    providerColor: '#b45309',
+    category: ['language', 'reasoning', 'coding'],
+    openWeight: true,
+    released: '2026-12',
+    context: 1048576,
+    contextLabel: '1M',
+    pricing: { input: 1, output: 3 },
+    params: '1.1T MoE / 55B active',
+    license: 'Amazon Ergo Open-Weights License',
+    tagline: 'The strongest US open-weight agent model, priced for volume',
+    description:
+      'Amazon\'s December 1 coding and agent model ships downloadable MXFP4, MXFP8, and BF16 weights plus Bedrock access at $1/$3 with $0.03 cache reads. Independent Artificial Analysis testing scores it 38 on Intelligence Index v5.0.2, second among open-weight models behind Kimi K3.1 Pro\'s 47. Amazon\'s DeepSWE and internal-task wins are vendor-reported, and the model always reasons, which raises output volume on simple work.',
+    strengths: ['AA Intelligence Index v5.0.2 score of 38, #2 open', '$1/$3 Bedrock pricing with $0.03 cache reads', '1M context and 128K max output', 'Free commercial use for most self-hosters'],
+    weaknesses: ['Text-only', 'Reasoning cannot be disabled', 'Hosting providers above $20M revenue need a separate Amazon agreement', 'Weights span 626GB to 2.2TB'],
+    bestFor: ['Coding agents on AWS', 'Self-hosted software engineering', 'High-volume tool use', 'Fine-tuned enterprise agents'],
+    benchmark: { label: 'AA Intelligence Index v5.0.2', score: '38 (#2 open)' },
+    website: 'https://huggingface.co/Amazon-FMR/Ergo',
+    hot: true,
   },
 
   // ── MiniMax / Xiaomi / Mistral ──────────────────────────
@@ -1114,7 +1183,7 @@ export const MODELS: AIModel[] = [
     description:
       'Google\'s native speech-to-speech family combines low-latency dialogue with visual grounding and asynchronous tool calls. The standard model favors fluid interaction; Extended Thinking reasons in the background during complex tasks and leads the independent Artificial Analysis Speech to Speech Index at 82.6. Audio costs $0.005 per input minute and $0.018 per output minute.',
     strengths: ['#1 AA Speech to Speech Index (Extended Thinking)', 'Background reasoning without stopping dialogue', 'Asynchronous tool calls', '97-language support'],
-    weaknesses: ['No context caching or structured output', 'Extended Thinking requires asynchronous client-state handling', 'Audio costs grow with session length'],
+    weaknesses: ['No context caching or structured output', 'Extended Thinking requires asynchronous client-state handling', 'Audio costs grow with session length', 'Gemini 4 Live entered developer preview December 2 with Google-reported 3x lower latency'],
     bestFor: ['Complex voice agents', 'Customer-service automation', 'Visual voice assistants', 'Multilingual live dialogue'],
     benchmark: { label: 'AA Speech to Speech Index', score: '82.6 (#1)' },
     website: 'https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live',

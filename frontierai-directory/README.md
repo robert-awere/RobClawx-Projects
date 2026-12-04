@@ -6,7 +6,7 @@ A curated, searchable directory of the AI models that matter right now — front
 (Gemini 4 Neon, Gemini 4 Carbon, Claude Fable 5.2, Claude Opus 5.5, GPT-6.2 Astra, GPT-6.2 Sol, Qwen4-Max, Muse Wonder), the open-weight field (Kimi K3.1 Pro, MiMo-V2.6 Pro, Mistral Large 4, DeepSeek V4, GLM-5.3),
 and the state of the art in image, video, and audio generation.
 
-**52 models · 20 labs · verified December 1, 2026**
+**55 models · 21 labs · verified December 4, 2026**
 
 ## Features
 
