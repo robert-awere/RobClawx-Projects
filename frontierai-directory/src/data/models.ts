@@ -33,7 +33,7 @@ export const CATEGORY_LABELS: Record<Category, string> = {
   audio: 'Audio & Speech',
 };
 
-export const LAST_UPDATED = '2026-12-04';
+export const LAST_UPDATED = '2026-12-08';
 
 export const MODELS: AIModel[] = [
   // ── Anthropic ───────────────────────────────────────────
@@ -791,6 +791,27 @@ export const MODELS: AIModel[] = [
 
   // ── MiniMax / Xiaomi / Mistral ──────────────────────────
   {
+    id: 'minimax-m4',
+    name: 'MiniMax M4',
+    provider: 'MiniMax',
+    providerColor: '#c22a42',
+    category: ['language', 'reasoning', 'coding', 'multimodal'],
+    openWeight: false,
+    released: '2026-12',
+    context: 1000000,
+    pricing: { input: 0.8, output: 3.1 },
+    params: '2.74T MoE / 66B active',
+    tagline: 'Kimi K3.1 Pro-level intelligence at under half the task cost',
+    description:
+      'MiniMax\'s December 3 flagship is a natively multimodal 2.74T-parameter MoE with 66B active parameters, a 1M context window, and $0.80/$3.10 pricing with $0.05 cache reads. Independent Artificial Analysis testing scores max effort at 47 on Intelligence Index v5.0.2, level with Kimi K3.1 Pro, at about $1.74 per task versus $3.68. MiniMax says weights will follow after safety evaluations; until then it is API-only, and its throughput claims on Huawei chips are vendor-reported.',
+    strengths: ['AA Intelligence Index v5.0.2 score of 47', 'About $1.74 per AA task, under half Kimi K3.1 Pro', '1M text, image, and video context', '$0.05 cache reads'],
+    weaknesses: ['Weights promised but not yet published', 'Reasoning cannot be disabled', 'Public version has deliberately reduced cyber capabilities', 'Served only by MiniMax at launch'],
+    bestFor: ['Cost-sensitive coding agents', 'Long-horizon autonomous tasks', 'Professional documents and spreadsheets', '3D, game, and web artifact generation'],
+    benchmark: { label: 'AA Intelligence Index v5.0.2', score: '47' },
+    website: 'https://www.minimax.io/blog/m4',
+    hot: true,
+  },
+  {
     id: 'minimax-m3-1-flash',
     name: 'MiniMax M3.1 Flash',
     provider: 'MiniMax',
@@ -802,11 +823,11 @@ export const MODELS: AIModel[] = [
     pricing: { input: 0.15, output: 0.6 },
     tagline: 'A low-cost multimodal agent model with a 1M window',
     description:
-      'MiniMax\'s October 19 replacement for M2.7 combines text, image, and video input with a 1M context window and five reasoning-effort levels. Independent Artificial Analysis testing scores it at 43 and $0.22 per evaluated task. Official flat pricing is $0.15/$0.60 with $0.015 cache reads. MiniMax says weights will follow, so the currently available API model remains proprietary.',
-    strengths: ['AA Intelligence Index 43', '$0.15/$0.60 flat token pricing', '1M multimodal context', 'Five reasoning-effort levels'],
+      'MiniMax\'s October 19 replacement for M2.7 combines text, image, and video input with a 1M context window and five reasoning-effort levels. Independent Artificial Analysis testing scores it 29 on the current Intelligence Index v5.0.2 at about $0.49 per task. Official flat pricing is $0.15/$0.60 with $0.015 cache reads. MiniMax says weights will follow, so the API model remains proprietary; its December flagship M4 scores 47 for roughly 3.5x the task cost.',
+    strengths: ['AA Intelligence Index v5.0.2 score of 29', '$0.15/$0.60 flat token pricing', '1M multimodal context', 'Five reasoning-effort levels'],
     weaknesses: ['Weights are not yet downloadable', 'Very verbose in independent testing', 'Thinking cannot be disabled', 'Launch benchmark gains are vendor-reported'],
     bestFor: ['Budget coding agents', 'High-volume workflow automation', 'Long-context multimodal analysis', 'Tool-using subagents'],
-    benchmark: { label: 'AA Intelligence Index v4.3.2', score: '43' },
+    benchmark: { label: 'AA Intelligence Index v5.0.2', score: '29' },
     website: 'https://www.minimax.io/blog/minimax-m31f',
     hot: true,
   },
