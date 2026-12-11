@@ -1278,5 +1278,93 @@
         "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
       }
     ]
+  },
+  {
+    "slug": "nano-banana-3-vs-gpt-image-2-6-price-quality",
+    "title": "Nano Banana 3 vs GPT Image 2.6: is the top image model worth 6x more?",
+    "description": "Google's Nano Banana 3 lands near the top of independent image arenas at about $0.034 per image. Here is when GPT Image 2.6 Sunburst still earns its premium.",
+    "published": "2026-12-11",
+    "models": [
+      "Nano Banana 3",
+      "GPT Image 2.6"
+    ],
+    "sections": [
+      {
+        "heading": "A near-top image model at a budget price",
+        "paragraphs": [
+          "Google released Nano Banana 3 on December 8 in the Gemini app, Google AI Studio, the paid Gemini API tier, and Gemini for business. It replaces Nano Banana Pro as Google's most capable image model and changes the economics of image generation more than its leaderboard rank suggests. The question for most teams is not whether it beats OpenAI's best model. It does not. The question is whether the remaining quality gap is worth paying roughly six times more per image.",
+          "Google's API prices Nano Banana 3 like its cheaper Nano Banana 2.1 model: $1.50 per million input tokens, $7.50 per million text and thinking output tokens, and $30 per million image-output tokens. A default 1K image consumes 1,120 tokens, or about $0.034. A 2K image costs about $0.050, a 4K image about $0.113, and an 8K image about $0.340. Batch processing halves those image rates. GPT Image 2.6 keeps OpenAI's token rates of $5 per million text-input tokens, $8 per million image-input tokens, and $30 per million image-output tokens, but its maximum-quality images consume far more tokens. Artificial Analysis lists both GPT Image 2.6 variants at about $210.72 per thousand images at max quality, against $33.60 for Nano Banana 3."
+        ]
+      },
+      {
+        "heading": "What the independent arenas actually show",
+        "paragraphs": [
+          "Artificial Analysis ranks image models by blind pairwise preference votes. On its text-to-image board at the time of review, GPT Image 2.6 Sunburst at max quality leads with 1266 Elo and a 95% interval of 1253 to 1279. Nano Banana 3 sits fifth at 1212, with an interval of 1198 to 1226 and a rank range of three to seven. The gap to Sunburst is real: the intervals do not overlap. The gap to the models around it is not. GPT Image 2.6 Flare at 1228, GPT Image 2.5 Sunburst at 1227, and GPT Image 2.5 Flare at 1213 are all within or near Nano Banana 3's error band, and every one of them is priced at the same $210.72 per thousand images in Artificial Analysis's table.",
+          "Editing tells a similar story. On the Artificial Analysis editing board, Microsoft's MAI-Image-2.7 leads at 1217, GPT Image 2.6 Sunburst follows at 1211, and Nano Banana 3 is fifth at 1189, tied with GPT Image 2.5 Flare. Nano Banana 3 is also 41 points above Nano Banana 2.1 on the text-to-image board at the same price, and about 95 points above Nano Banana Pro, which now sits around twenty-first while costing about four times as much per default image.",
+          "The Arena leaderboard is less flattering. Its December 8 image-edit snapshot puts Nano Banana 3 fourth at 1480, within a point of GPT Image 2.6 Sunburst's medium setting, but its text-to-image snapshot ranks it seventh at 1356, behind both GPT Image 2.6 variants and MAI-Image-2.7. Both Arena entries rest on only a few thousand votes, against tens of thousands for established models, so they will move. The defensible reading is that Nano Banana 3 belongs in the top tier for editing and the upper tier for generation, and that OpenAI's Sunburst remains the measured quality ceiling."
+        ]
+      },
+      {
+        "heading": "Where the premium is worth paying",
+        "paragraphs": [
+          "Sunburst's lead matters most where one image carries a lot of value and retries are expensive: hero campaign visuals, packaging renders, editorial illustration, and assets that go through human art direction. If a reviewer spends ten minutes rejecting a weaker image, the difference between $0.034 and roughly $0.21 per generation is irrelevant. OpenAI also offers features Google does not, including animated GIF output and markup-guided edits, and reports 50% faster generation for Images 2.6. Those speed and consistency claims are vendor-reported and have not been separately measured here.",
+          "Category results also point to specific weaknesses. Third-party analysis of Artificial Analysis's per-category boards, which carry far fewer votes and wider intervals, shows Nano Banana 3 behind Sunburst on layout and only fourth on text rendering, while leading on knowledge-work imagery such as diagrams and infographics. Treat those splits as hypotheses for your own test set rather than settled rankings."
+        ]
+      },
+      {
+        "heading": "Where Nano Banana 3 is the better default",
+        "paragraphs": [
+          "Volume changes the answer. A catalog, ad-variant, or thumbnail pipeline generating 100,000 images a month would pay about $3,360 for Nano Banana 3 at 1K, or $1,680 in batch, against about $21,000 at the max-quality GPT Image 2.6 rate that Artificial Analysis measured. Lower OpenAI quality settings cost less, so that comparison is an upper bound for OpenAI rather than a fixed quote, but the order of magnitude holds for teams that need high quality.",
+          "Google's feature set also targets production work rather than single showpiece images. Google documents binary-mask edits, decomposition of flat images into layers, editable layered SVG output, transparent backgrounds, multi-reference consistency, video-to-image generation, configurable thinking levels, and grounding in Google web and image search, which is charged separately after 5,000 free requests a month. Those are vendor-documented capabilities, not independently scored ones. Native generation is 1K or 2K; the 4K and 8K tiers are upscales, which matters for print work where fine detail must be generated rather than interpolated.",
+          "There are practical limits. The API is paid-tier only, every output carries SynthID and C2PA provenance marks, and the model is new enough that its arena positions rest on a few thousand votes. Teams on Nano Banana 2.1 face the easiest decision: the per-image bill at 1K, 2K, and 4K is unchanged and the independent preference gain is clear."
+        ]
+      },
+      {
+        "heading": "A practical selection rule",
+        "paragraphs": [
+          "Run both models on twenty to fifty real jobs before switching a pipeline. Include text-heavy layouts, brand colors given as hex codes, products that must survive several edit turns, and transparent assets. Score accepted outputs, retries, reviewer time, latency, and cost per accepted asset, not cost per first generation. If Nano Banana 3 reaches an acceptable rate at one sixth of the cost, route volume work to it and keep Sunburst for final or hard cases. If your reviewers consistently reject its layouts or typography, the premium is buying something measurable."
+        ],
+        "bullets": [
+          "Default for volume and editing pipelines: Nano Banana 3, at about $0.034 per 1K image and top-five independent standing.",
+          "Quality ceiling: GPT Image 2.6 Sunburst, #1 on Artificial Analysis text-to-image at roughly six times the per-image cost.",
+          "Also test: MAI-Image-2.7, which leads Artificial Analysis editing at a price close to Nano Banana 3's.",
+          "Vendor-reported: Google's layer, mask, and SVG capabilities; OpenAI's 50% speed gain. Independently measured: Artificial Analysis and Arena preference rankings and Artificial Analysis per-image costs."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Google: Nano Banana 3 brings precise creative control to your images",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+      },
+      {
+        "label": "Google AI: Gemini API pricing",
+        "url": "https://ai.google.dev/gemini-api/docs/pricing"
+      },
+      {
+        "label": "Google Cloud: Developer guide to Nano Banana 3",
+        "url": "https://cloud.google.com/blog/topics/developers-practitioners/devs-guide-to-nano-banana-3"
+      },
+      {
+        "label": "OpenAI: Introducing Images 2.6",
+        "url": "https://openai.com/index/introducing-images-2-6/"
+      },
+      {
+        "label": "Artificial Analysis: Text-to-image leaderboard",
+        "url": "https://artificialanalysis.ai/image/leaderboard/text-to-image"
+      },
+      {
+        "label": "Artificial Analysis: Image-editing leaderboard",
+        "url": "https://artificialanalysis.ai/image/leaderboard/editing"
+      },
+      {
+        "label": "Arena leaderboard dataset on Hugging Face",
+        "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+      },
+      {
+        "label": "OpenLux: Nano Banana 3 on the Artificial Analysis leaderboard",
+        "url": "https://www.openlux.ai/ai-news/730"
+      }
+    ]
   }
 ]

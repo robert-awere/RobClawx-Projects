@@ -33,7 +33,7 @@ export const CATEGORY_LABELS: Record<Category, string> = {
   audio: 'Audio & Speech',
 };
 
-export const LAST_UPDATED = '2026-12-08';
+export const LAST_UPDATED = '2026-12-11';
 
 export const MODELS: AIModel[] = [
   // ── Anthropic ───────────────────────────────────────────
@@ -681,23 +681,23 @@ export const MODELS: AIModel[] = [
   },
   {
     id: 'muse-ember',
-    name: 'Muse Ember',
+    name: 'Muse Ember 1.1',
     provider: 'Meta',
     providerColor: '#0553c4',
     category: ['language', 'reasoning', 'coding', 'multimodal'],
     openWeight: false,
-    released: '2026-11',
+    released: '2026-12',
     context: 1048576,
     contextLabel: '1M',
-    pricing: { input: 0.1, output: 0.5 },
-    tagline: 'The new low-cost agent efficiency leader',
+    pricing: { input: 0.07, output: 0.35 },
+    tagline: 'The low-cost agent efficiency leader, now cheaper',
     description:
-      'Meta\'s efficient agent model accepts text, image, audio, and video and supports up to 512K output tokens. Independent Artificial Analysis testing scores max effort at 36 and $0.14 per evaluated task, matching Claude Haiku 5.5\'s intelligence score at about one third of its task cost. Its low hallucination rate partly reflects declining 64% of knowledge questions.',
-    strengths: ['AA Intelligence Index 36', '$0.10/$0.50 token pricing', '$0.004 cache reads', '1M multimodal context'],
-    weaknesses: ['Low independent knowledge accuracy', 'Declined 64% of AA knowledge questions', 'Closed weights', 'Independent evidence outside Artificial Analysis is still early'],
+      'Meta\'s December update to its efficient text, image, audio, and video agent model cuts token prices 30%, halves cache reads to $0.002, and drops the long-context premium; it is free on Meta\'s API through December 15. Meta publishes an Artificial Analysis Intelligence Index v5.0.2 result of 41 at $0.077 per task, up from 36 at $0.14 for 1.0. Artificial Analysis had not yet posted its own model page figures at review.',
+    strengths: ['AA Intelligence Index 41 (Meta-published)', '$0.07/$0.35 with no long-context premium', '$0.002 cache reads', '1M multimodal context'],
+    weaknesses: ['1.0 had low independent knowledge accuracy and declined 64% of AA knowledge questions', 'Trails Claude Haiku 5.5 on FrontierCode (vendor table)', 'Closed weights', '1.1 scores await independent confirmation'],
     bestFor: ['High-volume agent substeps', 'Routing and extraction', 'Coding subagents', 'Long-document parsing'],
-    benchmark: { label: 'AA Intelligence Index v5.0.1', score: '36' },
-    website: 'https://research.meta.ai/blog/muse-ember',
+    benchmark: { label: 'AA Intelligence Index v5.0.2 (Meta-published)', score: '41' },
+    website: 'https://research.meta.ai/blog/muse-ember-1-1',
     hot: true,
   },
   {
@@ -909,30 +909,32 @@ export const MODELS: AIModel[] = [
     pricing: { input: null, output: null },
     tagline: 'Faster image iteration, precise edits, and native GIF and SVG output',
     description:
-      'OpenAI\'s November family keeps Flare for rapid iteration and Sunburst for detailed visual work while adding animated GIFs, SVG output, markup-guided edits, and a separate complexity control. OpenAI reports 50% faster generation and stronger edit consistency; independent rankings are not yet available. Token rates remain $5/M text input, $8/M image input, and $30/M image output.',
-    strengths: ['Animated GIF and SVG output', 'Markup-guided editing', 'Separate complexity and quality controls', '50% faster generation (vendor-reported)'],
-    weaknesses: ['No independent quality ranking yet', 'Closed, API/ChatGPT only', 'Token rates remain premium', 'Sunburst trades speed for detail'],
+      'OpenAI\'s November family keeps Flare for rapid iteration and Sunburst for detailed visual work while adding animated GIFs, SVG output, markup-guided edits, and a separate complexity control. OpenAI reports 50% faster generation. Independent Artificial Analysis voting ranks Sunburst max first for text-to-image at 1266 Elo and second for editing, at about $211 per 1,000 max-quality images. Token rates remain $5/M text input, $8/M image input, and $30/M image output.',
+    strengths: ['#1 AA text-to-image (Sunburst max)', 'Animated GIF and SVG output', 'Markup-guided editing', '50% faster generation (vendor-reported)'],
+    weaknesses: ['About 6x Nano Banana 3 per image at max quality', 'Trails MAI-Image-2.7 on AA editing, within error', 'Closed, API/ChatGPT only', 'Sunburst trades speed for detail'],
     bestFor: ['Marketing graphics and GIFs', 'Product imagery', 'Reference-led editing', 'Iterative creative workflows'],
+    benchmark: { label: 'AA Text-to-Image', score: '1266 Elo (#1)' },
     website: 'https://openai.com/index/introducing-images-2-6/',
     hot: true,
   },
   {
-    id: 'nano-banana-pro',
-    name: 'Nano Banana Pro',
+    id: 'nano-banana-3',
+    name: 'Nano Banana 3',
     provider: 'Google DeepMind',
     providerColor: '#2f6bd8',
     category: ['image'],
     openWeight: false,
-    released: '2025-11',
+    released: '2026-12',
     context: null,
     pricing: { input: null, output: null },
-    tagline: 'The 4K editing specialist',
+    tagline: 'Near-top image quality at about a sixth of the price',
     description:
-      'The consumer name for Gemini 3 Pro Image: the only mainstream model with native 4096×4096 output, leader of the image-editing arenas, and grounded in Gemini\'s world knowledge for accurate diagrams and infographics. ~$0.13/image at 1–2K, $0.24 at 4K.',
-    strengths: ['Native 4K output', 'Best-in-class editing', 'Cheapest quality 4K per image', 'Free tier (3 images/day)'],
-    weaknesses: ['Prompt-adherence Elo trails GPT Image 2'],
-    bestFor: ['High-fidelity editing', '4K production assets', 'Infographics and diagrams'],
-    website: 'https://deepmind.google',
+      'Google\'s December image model adds object-level edits, layer decomposition, transparent backgrounds, layered SVG output, configurable thinking, and upscaling to 4K and 8K. The API charges $30 per million image-output tokens: about $0.034 per 1K image, $0.113 at 4K, and $0.34 at 8K. Independent Artificial Analysis voting places it in the top group for generation and editing, still behind GPT Image 2.6 Sunburst.',
+    strengths: ['AA text-to-image #5 at 1212 Elo', '$0.034 per 1K image', 'Layers, masks, transparency and SVG output', 'Search-grounded generation'],
+    weaknesses: ['54 Elo behind GPT Image 2.6 Sunburst on AA text-to-image', 'Only 7th on Arena text-to-image at launch', 'Paid API tier only', 'Native output is 1K/2K; 4K and 8K are upscales'],
+    bestFor: ['High-volume production assets', 'Precision multi-turn editing', 'Infographics and knowledge-work visuals', 'Transparent and layered design assets'],
+    benchmark: { label: 'AA Text-to-Image', score: '1212 Elo (#5)' },
+    website: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/',
     hot: true,
   },
   {
