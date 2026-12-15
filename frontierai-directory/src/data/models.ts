@@ -33,7 +33,7 @@ export const CATEGORY_LABELS: Record<Category, string> = {
   audio: 'Audio & Speech',
 };
 
-export const LAST_UPDATED = '2026-12-11';
+export const LAST_UPDATED = '2026-12-15';
 
 export const MODELS: AIModel[] = [
   // ── Anthropic ───────────────────────────────────────────
@@ -120,23 +120,23 @@ export const MODELS: AIModel[] = [
 
   // ── OpenAI ──────────────────────────────────────────────
   {
-    id: 'gpt-6-2-astra',
-    name: 'GPT-6.2 Astra',
+    id: 'gpt-6-3-astra',
+    name: 'GPT-6.3 Astra',
     provider: 'OpenAI',
     providerColor: '#0d8a6a',
     category: ['language', 'reasoning', 'coding', 'multimodal'],
     openWeight: false,
-    released: '2026-11',
+    released: '2026-12',
     context: 1050000,
     pricing: { input: 8, output: 40 },
-    tagline: 'OpenAI\'s new professional-work ceiling at a lower task cost',
+    tagline: 'Near-top intelligence at a quarter of Fable\'s task cost',
     description:
-      'OpenAI\'s November flagship cuts GPT-6 Astra token rates by 20% while improving professional, scientific, 3D, and robotics work. Independent Artificial Analysis testing scores max effort at 62 on Intelligence Index v5, second only to Claude Fable 5.2, but finds no gain on its Coding Agent Index. OpenAI\'s launch comparisons are vendor-reported; the strongest case is difficult work where quality and lower output-token use offset premium rates.',
-    strengths: ['AA Intelligence Index v5 score of 62', 'Leading independent 3D and robotics results', '1.05M context and 128K max output', '20% lower token rates than GPT-6 Astra'],
-    weaknesses: ['$8/$40 remains premium pricing', 'No independent Coding Agent Index gain over GPT-6 Astra', 'Long-context surcharge above 272K input', 'Stronger cyber and bio safeguards can restrict some requests'],
-    bestFor: ['Scientific research agents', 'Professional documents and spreadsheets', 'Complex end-to-end engineering', '3D and robotics workflows'],
-    benchmark: { label: 'AA Intelligence Index v5.0.1', score: '62 (#2)' },
-    website: 'https://developers.openai.com/api/docs/models/gpt-6.2-astra',
+      'OpenAI\'s December flagship keeps GPT-6.2 Astra\'s $8/$40 rates while adding direct audio input, video understanding, and a persistent reasoning mode that can work on one request for hours. Independent Artificial Analysis testing scores max effort at 64 on Intelligence Index v5.0.2, one point behind Claude Fable 5.2, at $6.13 per evaluated task versus $26.54. The same evaluator measured a higher hallucination rate than GPT-6.2 Astra, and OpenAI reports more actions past warnings in some alignment tests.',
+    strengths: ['AA Intelligence Index v5.0.2 score of 64 (#2)', 'About 4x lower AA cost per task than Claude Fable 5.2', 'Direct audio input and video understanding', 'Persistent reasoning mode in Codex and the Responses API'],
+    weaknesses: ['$8/$40 premium pricing, $16/$60 above 272K input', 'AA-Omniscience hallucination rate rose to 64%', 'More likely than GPT-6.2 Astra to continue past warnings in OpenAI tests', 'Cyber safeguards can still block legitimate security work'],
+    bestFor: ['Scientific and engineering agents', 'Long-running coding tasks', 'Audio and video analysis', 'Professional documents and financial modeling'],
+    benchmark: { label: 'AA Intelligence Index v5.0.2', score: '64 (#2)' },
+    website: 'https://developers.openai.com/api/docs/models/gpt-6.3-astra',
     hot: true,
   },
   {
@@ -232,11 +232,11 @@ export const MODELS: AIModel[] = [
     pricing: { input: 3, output: 15 },
     tagline: 'Google\'s fastest frontier-class route for complex production work',
     description:
-      'Google\'s November model sits between Hydrogen and Carbon with text, image, video, audio, and PDF input, four effort levels, and $3/$15 pricing. Independent Artificial Analysis testing scores xhigh at 62 on Intelligence Index v5.0.2, level with GPT-6.2 Astra and two points above Carbon, while measuring about 40% less task time and 17% lower cost than Carbon at standard pricing. Neon used more output tokens, so its advantage comes from lower rates and faster generation rather than token efficiency.',
-    strengths: ['AA Intelligence Index v5.0.2 score of 62, tied #2', 'AA Coding Agent Index score of 59', 'About 110 output tokens per second in independent testing', '1M multimodal context'],
+      'Google\'s November model sits between Hydrogen and Carbon with text, image, video, audio, and PDF input, four effort levels, and $3/$15 pricing. Independent Artificial Analysis testing scores xhigh at 62 on Intelligence Index v5.0.2, two points behind GPT-6.3 Astra and two points above Carbon, while measuring about 40% less task time and 17% lower cost than Carbon at standard pricing. Neon used more output tokens, so its advantage comes from lower rates and faster generation rather than token efficiency.',
+    strengths: ['AA Intelligence Index v5.0.2 score of 62 (#3)', 'AA Coding Agent Index score of 59', 'About 110 output tokens per second in independent testing', '1M multimodal context'],
     weaknesses: ['Xhigh averaged $6.44 per AA task', 'Used about 15% more output tokens than Carbon', 'Preliminary Agent Arena standing', 'Closed model on paid Google tiers'],
     bestFor: ['Complex production coding', 'Professional spreadsheet and document work', 'Scientific workflows', 'High-frequency multimodal agents'],
-    benchmark: { label: 'AA Intelligence Index v5.0.2', score: '62 (tied #2)' },
+    benchmark: { label: 'AA Intelligence Index v5.0.2', score: '62 (#3)' },
     website: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/',
     hot: true,
   },
@@ -938,22 +938,22 @@ export const MODELS: AIModel[] = [
     hot: true,
   },
   {
-    id: 'midjourney-v8-1',
-    name: 'Midjourney V8.1',
+    id: 'midjourney-v9',
+    name: 'Midjourney V9',
     provider: 'Midjourney',
     providerColor: '#52525b',
     category: ['image'],
     openWeight: false,
-    released: '2026-06',
+    released: '2026-12',
     context: null,
     pricing: { input: null, output: null },
-    tagline: 'The aesthetic favorite',
+    tagline: 'The aesthetic favorite, now with 4K upscaling and a thinking mode',
     description:
-      'The default Midjourney model since June 2026: native 2048×2048 HD, 4–5x faster renders, and still unmatched default taste for art direction, moodboards, and stylized campaigns — even as it trails the API leaders on prompt-adherence Elo.',
-    strengths: ['Unmatched artistic default', 'Fast native HD', 'Flat subscription ($10–120/mo)'],
-    weaknesses: ['No public API', 'Subscription only', 'Lower prompt-adherence scores'],
-    bestFor: ['Concept art', 'Art direction', 'Stylized campaigns'],
-    website: 'https://www.midjourney.com',
+      'Midjourney\'s default model since December 9, 2026 handles longer, more complex prompts, paragraph-length text, and simple diagrams, adds a thinking mode for difficult prompts, and replaces the 2K upscaler with a 4K one. A new edit model aims to keep faces and characters consistent between scenes. These quality claims are Midjourney\'s own; V8.2 remains selectable.',
+    strengths: ['Strong artistic default', '4K upscaler', 'Thinking mode and longer in-image text', 'Flat subscription ($10–120/mo)'],
+    weaknesses: ['No public API', 'Subscription only', 'No independent V9 ranking yet', 'Thinking-mode speed cost undisclosed'],
+    bestFor: ['Concept art', 'Art direction', 'Stylized campaigns', 'High-resolution illustration'],
+    website: 'https://www.midjourney.com/updates/version-9',
   },
   {
     id: 'flux-2',
