@@ -33,7 +33,7 @@ export const CATEGORY_LABELS: Record<Category, string> = {
   audio: 'Audio & Speech',
 };
 
-export const LAST_UPDATED = '2026-12-15';
+export const LAST_UPDATED = '2026-12-18';
 
 export const MODELS: AIModel[] = [
   // ── Anthropic ───────────────────────────────────────────
@@ -455,26 +455,26 @@ export const MODELS: AIModel[] = [
 
   // ── DeepSeek ────────────────────────────────────────────
   {
-    id: 'deepseek-v4-1-flash-1017',
-    name: 'DeepSeek V4.1 Flash 1017',
+    id: 'deepseek-v4-1-flash-1214',
+    name: 'DeepSeek V4.1 Flash 1214',
     provider: 'DeepSeek',
     providerColor: '#3d55e0',
     category: ['language', 'reasoning', 'coding', 'multimodal'],
     openWeight: true,
-    released: '2026-10',
+    released: '2026-12',
     context: 1048576,
     contextLabel: '1M',
     pricing: { input: 0.3, output: 1.2 },
-    params: '552B MoE / 8B prefill, 16B decode',
+    params: '552B MoE / 16B active',
     license: 'MIT',
-    tagline: 'A faster, stronger Flash checkpoint at the same low price',
+    tagline: 'The #2 open-weight model, now built for parallel agent work',
     description:
-      'DeepSeek\'s October 17 checkpoint keeps the 552B MoE architecture, MIT weights, 1M context, and $0.30/$1.20 peak pricing. Independent Artificial Analysis testing scores max effort at 45, up from 39 for the September checkpoint, and measures about 225 output tokens per second. DeepSeek reports shorter task execution and output than its predecessor, but the independent evaluation still classifies the model as very verbose.',
-    strengths: ['AA Intelligence Index 45', 'About 225 output tokens per second in independent testing', 'MIT-licensed weights', '1M multimodal context'],
-    weaknesses: ['Very verbose in independent testing', '552B weights require substantial infrastructure', 'No Jinja-format chat template', 'Variable time-of-day API pricing'],
-    bestFor: ['Cost-sensitive coding agents', 'High-volume tool use', 'Multimodal document workflows', 'Long-context self-hosting'],
-    benchmark: { label: 'AA Intelligence Index v4.3.2', score: '45' },
-    website: 'https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017',
+      'DeepSeek\'s December 14 checkpoint replaces 1017 behind the deepseek-flash API name at unchanged $0.30/$1.20 peak pricing, with MIT weights, 1M context, parallel tool calls, and computer use. Independent Artificial Analysis testing scores max effort at 41 on Intelligence Index v5.0.2, up from 32, second among open-weight models. Cost per task still rose 43% to about $0.86 because output grew to roughly 208K tokens per task.',
+    strengths: ['AA Intelligence Index v5.0.2 score of 41, #2 open', 'AA Coding Agent Index 49', 'MIT-licensed weights', '1M multimodal context with parallel tool calls'],
+    weaknesses: ['About 208K output tokens per AA task', 'About 41% of AA Terminal-Bench-Science attempts hit the 1M context limit without compaction', '552B weights require substantial infrastructure', 'Variable time-of-day API pricing'],
+    bestFor: ['Cost-sensitive coding agents', 'Computer-use agents', 'High-volume tool use', 'Long-context self-hosting'],
+    benchmark: { label: 'AA Intelligence Index v5.0.2', score: '41 (#2 open)' },
+    website: 'https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214',
     hot: true,
   },
   {
@@ -780,11 +780,11 @@ export const MODELS: AIModel[] = [
     license: 'Amazon Ergo Open-Weights License',
     tagline: 'The strongest US open-weight agent model, priced for volume',
     description:
-      'Amazon\'s December 1 coding and agent model ships downloadable MXFP4, MXFP8, and BF16 weights plus Bedrock access at $1/$3 with $0.03 cache reads. Independent Artificial Analysis testing scores it 38 on Intelligence Index v5.0.2, second among open-weight models behind Kimi K3.1 Pro\'s 47. Amazon\'s DeepSWE and internal-task wins are vendor-reported, and the model always reasons, which raises output volume on simple work.',
-    strengths: ['AA Intelligence Index v5.0.2 score of 38, #2 open', '$1/$3 Bedrock pricing with $0.03 cache reads', '1M context and 128K max output', 'Free commercial use for most self-hosters'],
+      'Amazon\'s December 1 coding and agent model ships downloadable MXFP4, MXFP8, and BF16 weights plus Bedrock access at $1/$3 with $0.03 cache reads. Independent Artificial Analysis testing scores it 38 on Intelligence Index v5.0.2, fourth among open-weight models behind Kimi K3.1 Pro (47), DeepSeek V4.1 Flash 1214 (41), and Mistral 5 Flash (40). Amazon\'s DeepSWE and internal-task wins are vendor-reported, and the model always reasons, which raises output volume on simple work.',
+    strengths: ['AA Intelligence Index v5.0.2 score of 38, #4 open', '$1/$3 Bedrock pricing with $0.03 cache reads', '1M context and 128K max output', 'Free commercial use for most self-hosters'],
     weaknesses: ['Text-only', 'Reasoning cannot be disabled', 'Hosting providers above $20M revenue need a separate Amazon agreement', 'Weights span 626GB to 2.2TB'],
     bestFor: ['Coding agents on AWS', 'Self-hosted software engineering', 'High-volume tool use', 'Fine-tuned enterprise agents'],
-    benchmark: { label: 'AA Intelligence Index v5.0.2', score: '38 (#2 open)' },
+    benchmark: { label: 'AA Intelligence Index v5.0.2', score: '38 (#4 open)' },
     website: 'https://huggingface.co/Amazon-FMR/Ergo',
     hot: true,
   },
@@ -854,6 +854,29 @@ export const MODELS: AIModel[] = [
     hot: true,
   },
   {
+    id: 'mistral-5-flash',
+    name: 'Mistral 5 Flash',
+    provider: 'Mistral AI',
+    providerColor: '#e05e00',
+    category: ['language', 'reasoning', 'coding', 'multimodal'],
+    openWeight: true,
+    released: '2026-12',
+    context: 1000000,
+    contextLabel: '1M',
+    pricing: { input: 0.21, output: 0.6 },
+    params: '422B MoE / 24B active',
+    license: 'Mistral Ecosystem Open-Weight License 5',
+    tagline: 'The leading open-weight model built outside China, at a third of Large 4\'s price',
+    description:
+      'Mistral\'s December 17 preview, co-pretrained with NVIDIA, is a 422B MoE with 24B active parameters, 1M text-and-image context, and $0.21/$0.60 pricing with $0.025 cache reads. Independent Artificial Analysis testing scores max effort at 40 on Intelligence Index v5.0.2, 14 points above Mistral Large 4, at about $0.83 per task. It is still a preview, and the modified MIT license requires a commercial agreement for model-as-a-service hosts and companies above $1B revenue.',
+    strengths: ['AA Intelligence Index v5.0.2 score of 40, #3 open', 'Top open-weight AA Cyber Index score of 65', '$0.21/$0.60 with $0.025 cache reads', 'Less than half Mistral Large 4\'s total size'],
+    weaknesses: ['Preview release', 'AA Coding Agent Index 43 trails DeepSeek V4.1 Flash 1214 at 49', 'License restricts model-as-a-service and $1B+ revenue users', 'Surge AI win rates and internal benchmarks are vendor-reported'],
+    bestFor: ['European sovereign AI', 'Self-hosted agents', 'Defensive cybersecurity', 'Low-cost knowledge work'],
+    benchmark: { label: 'AA Intelligence Index v5.0.2', score: '40 (#3 open)' },
+    website: 'https://mistral.ai/news/mistral-5/',
+    hot: true,
+  },
+  {
     id: 'mistral-large-4-preview',
     name: 'Mistral Large 4',
     provider: 'Mistral AI',
@@ -868,7 +891,7 @@ export const MODELS: AIModel[] = [
     license: 'Mistral Ecosystem Open-Weight License v26.10',
     tagline: 'Europe\'s open-weight coding and cyber specialist',
     description:
-      'Mistral\'s final open-weight checkpoint replaces the October preview with stronger coding and defensive cybersecurity performance, three reasoning levels, a 1M context window, and $0.70/$2.10 API pricing. Independent Artificial Analysis testing scores high effort at 26 on Intelligence Index v5 and 48 on its Coding Agent Index, effectively tying the open-weight coding leader while using fewer tokens. The custom MIT-derived license still requires a separate license for model-as-a-service businesses.',
+      'Mistral\'s final open-weight checkpoint replaces the October preview with stronger coding and defensive cybersecurity performance, three reasoning levels, a 1M context window, and $0.70/$2.10 API pricing. Independent Artificial Analysis testing scores high effort at 26 on Intelligence Index v5 and 48 on its Coding Agent Index, effectively tying the open-weight coding leader while using fewer tokens. Mistral 5 Flash now scores 14 points higher on the Intelligence Index at under a third of the token price. The custom MIT-derived license still requires a separate license for model-as-a-service businesses.',
     strengths: ['AA Coding Agent Index 48', 'Downloadable FP8 and NVFP4 weights', '1M text-and-image context', 'Strong defensive cybersecurity results'],
     weaknesses: ['AA Intelligence Index v5 score of 26 trails open-weight generalists', 'Custom license restricts model-as-a-service use', 'Very large self-hosting footprint', 'Vendor benchmark comparisons still need workload-specific replication'],
     bestFor: ['European sovereign AI', 'Private cybersecurity workflows', 'Multilingual enterprise work', 'Multimodal self-hosting'],

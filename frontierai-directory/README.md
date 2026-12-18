@@ -3,10 +3,10 @@
 **[frontierai.directory](https://frontierai.directory)**
 
 A curated, searchable directory of the AI models that matter right now — frontier closed systems
-(Gemini 4 Neon, Gemini 4 Carbon, Claude Fable 5.2, Claude Opus 5.5, GPT-6.3 Astra, GPT-6.2 Sol, Qwen4-Max, Muse Wonder), the open-weight field (Kimi K3.1 Pro, MiMo-V2.6 Pro, Mistral Large 4, DeepSeek V4, GLM-5.3),
+(Gemini 4 Neon, Gemini 4 Carbon, Claude Fable 5.2, Claude Opus 5.5, GPT-6.3 Astra, GPT-6.2 Sol, Qwen4-Max, Muse Wonder), the open-weight field (Kimi K3.1 Pro, DeepSeek V4.1 Flash 1214, Mistral 5 Flash, MiMo-V2.6 Pro, GLM-5.3),
 and the state of the art in image, video, and audio generation.
 
-**56 models · 21 labs · verified December 15, 2026**
+**57 models · 21 labs · verified December 18, 2026**
 
 ## Features
 

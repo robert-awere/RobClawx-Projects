@@ -1445,5 +1445,87 @@
         "url": "https://opendatascience.com/last-week-in-ai-december-7-to-13-2026/"
       }
     ]
+  },
+  {
+    "slug": "mistral-5-flash-vs-deepseek-v4-1-flash-1214-open-agent-model",
+    "title": "Mistral 5 Flash vs DeepSeek V4.1 Flash 1214: which cheap open model to run",
+    "description": "Two open-weight releases in four days now sit second and third among open models. Independent scores, real task costs, licenses, and where each one breaks.",
+    "published": "2026-12-18",
+    "models": [
+      "Mistral 5 Flash",
+      "DeepSeek V4.1 Flash 1214",
+      "Kimi K3.1 Pro",
+      "Amazon Ergo"
+    ],
+    "sections": [
+      {
+        "heading": "Two releases, one point apart",
+        "paragraphs": [
+          "The open-weight leaderboard moved twice in one week. DeepSeek shipped DeepSeek-V4.1-Flash-1214 on December 14 as a drop-in replacement behind its deepseek-flash API name, and Mistral released previews of Mistral 5 Flash and Mistral 5 Nano on December 17. On Artificial Analysis Intelligence Index v5.0.2, the independent composite of nine agentic, knowledge, coding, and science evaluations, DeepSeek's checkpoint scores 41 at max effort and Mistral 5 Flash scores 40. Only Kimi K3.1 Pro, at 47, ranks higher among open-weight models. Amazon Ergo, which held second place two weeks ago at 38, is now fourth.",
+          "A one-point gap on a composite index is not a meaningful quality difference on its own. The useful questions are what each model costs to finish a task, where each one is measurably stronger, and which license and deployment terms you can live with. On those points the two models differ more than their headline scores suggest."
+        ]
+      },
+      {
+        "heading": "Price per token versus price per task",
+        "paragraphs": [
+          "Mistral 5 Flash is cheaper per token: $0.21 per million input tokens, $0.025 for cached input, and $0.60 per million output tokens on Mistral's API during the preview. DeepSeek's list rate is $0.30 input and $1.20 output at peak, with cache hits at $0.006. DeepSeek also halves every rate off-peak, which on its pricing page means all hours except 01:00 to 04:00 and 06:00 to 10:00 UTC on weekdays, so batch work scheduled for European afternoons or weekends runs at $0.15 and $0.60.",
+          "Per-token rates hide the bigger variable, which is how many tokens a model spends. Artificial Analysis measured DeepSeek's new checkpoint at about $0.86 per Intelligence Index task, 43% more than the October 1017 release at the same prices, because output rose from about 139,000 to 208,000 tokens per task and more input was resent each turn. Mistral 5 Flash came in at about $0.83 per task. In other words, Mistral's lower token price is mostly absorbed by its own token use, and the two models cost roughly the same to complete the benchmark suite at peak DeepSeek rates. Both remain about four times cheaper per task than Kimi K3.1 Pro at $3.68.",
+          "One counterpoint keeps this in perspective. Artificial Analysis reports that the proprietary Muse Ember 1.1 scores 41 at about $0.08 per task, roughly a tenth of either open model. If you do not need downloadable weights, the open models are not the cheapest route to this level of capability."
+        ]
+      },
+      {
+        "heading": "Where each model is stronger",
+        "paragraphs": [
+          "DeepSeek's gains are concentrated in agentic coding and science. Artificial Analysis measured Terminal-Bench 4.1 rising from 32% to 53% and Terminal-Bench-Science from 13% to 30%. On the separate Coding Agent Index, DeepSeek V4.1 Flash 1214 scores 49 against 43 for Mistral 5 Flash running in Mistral Vibe, with the widest gaps on Terminal-Bench 4.1 (54% against 47%) and SWE-Atlas-QnA-AA (63% against 58%). DeepSeek also added parallel tool calls and computer-use support in this release, and its vendor-reported OSWorld V2.1 score of 83.3 was measured on an 82-task offline subset, not the full benchmark.",
+          "Mistral 5 Flash is stronger on security work and efficiency. It posts the highest open-weight Artificial Analysis Cyber Index score at 65, ahead of Kimi K3.1 Pro at 64 and proprietary Grok 4.7 at 56. It reaches its Intelligence Index score with 24 billion active and 422 billion total parameters, against DeepSeek's 16 billion active and 552 billion total, so the full weights are smaller to host even though more parameters run per token. Mistral 5 Nano, a 95-billion-parameter sibling with 7 billion active, scores 36 at about $0.48 per task and fits on a single NVIDIA Hopper GPU according to Mistral.",
+          "Several of Mistral's strongest claims are its own: a 77% pass rate on 200 held-out pull requests from its monorepo, up from 60% for Mistral Large 4, and Surge AI blind win rates of 68% against Kimi K3.1 and 64% against DeepSeek's December checkpoint. Those are vendor-published comparisons, and the independent coding numbers above point the other way on terminal-heavy tasks. Treat them as reasons to test, not as conclusions."
+        ]
+      },
+      {
+        "heading": "Limitations that should drive the choice",
+        "paragraphs": [
+          "DeepSeek's main operational risk is context exhaustion. In Artificial Analysis's Terminal-Bench-Science runs, which use a harness without context compaction, about 41% of attempts ran out of the 1M-token window. DeepSeek reports 46.5% on the same benchmark using Claude Code, which compacts long conversations. If your agent framework does not summarise or prune history, expect long jobs to fail rather than degrade gracefully. The rising output volume also means cost estimates based on the October checkpoint are now too low.",
+          "Mistral's main constraints are maturity and licensing. Both Mistral 5 models are labelled previews, and Mistral says more improvement is coming, so scores and behaviour may change. The Mistral Ecosystem Open-Weight 5 license is a modified MIT license: organisations above $1 billion in annual revenue and anyone running a model-as-a-service business need a separate commercial agreement. DeepSeek's weights are plain MIT, which matters for inference providers, resellers, and large enterprises."
+        ]
+      },
+      {
+        "heading": "Which one to pick",
+        "paragraphs": [
+          "Neither model replaces a frontier proprietary model for the hardest work; Kimi K3.1 Pro still leads open weights by six points, and closed leaders score in the mid-60s. For cost-sensitive agents where open weights or self-hosting matter, the decision comes down to workload and terms."
+        ],
+        "bullets": [
+          "Choose DeepSeek V4.1 Flash 1214 for terminal-heavy coding agents, computer use, and any deployment that needs an unrestricted MIT license; pair it with a harness that compacts context.",
+          "Choose Mistral 5 Flash for defensive security work, European hosting, and smaller self-hosted footprints, provided your organisation falls inside the license terms.",
+          "Try Mistral 5 Nano before either if your tasks are high-volume and moderate in difficulty; its independent score of 36 is close to Claude Haiku 5.5 at about a quarter of the task cost.",
+          "Schedule DeepSeek batch jobs off-peak, and re-measure task cost on your own prompts, because every independent figure here was measured at max effort and token use varies by effort level and workload."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Artificial Analysis: Mistral 5 Flash scores 40 on the Intelligence Index",
+        "url": "https://artificialanalysis.ai/articles/mistral-5-flash-and-nano"
+      },
+      {
+        "label": "Artificial Analysis on X: DeepSeek V4.1 Flash 1214 scores 41 on the Intelligence Index",
+        "url": "https://x.com/ArtificialAnlys/status/2132946751778955542"
+      },
+      {
+        "label": "Mistral: Mistral 5. Nano and Flash",
+        "url": "https://mistral.ai/news/mistral-5/"
+      },
+      {
+        "label": "DeepSeek API Docs: DeepSeek-V4.1-Flash-1214 change log",
+        "url": "https://api-docs.deepseek.com/updates/"
+      },
+      {
+        "label": "DeepSeek API Docs: Models and pricing",
+        "url": "https://api-docs.deepseek.com/quick_start/pricing/"
+      },
+      {
+        "label": "Hugging Face: DeepSeek-V4.1-Flash-1214 model card",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+      }
+    ]
   }
 ]
