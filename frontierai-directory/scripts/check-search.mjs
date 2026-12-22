@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { MODELS, CATEGORY_LABELS } from '../src/data/models.ts';
 import { matchesModel } from '../src/lib/model-search.ts';
 
-const opus = MODELS.find(m => m.id === 'claude-opus-5-5');
+const opus = MODELS.find(m => m.id === 'claude-opus-5-6');
 const astra = MODELS.find(m => m.id === 'gpt-6-3-astra');
 assert.ok(opus && astra);
 assert.ok(matchesModel(opus, 'claude'));

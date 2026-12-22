@@ -1527,5 +1527,97 @@
         "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
       }
     ]
+  },
+  {
+    "slug": "claude-opus-5-6-vs-sonnet-5-6-upgrade-guide",
+    "title": "Claude Opus 5.6 vs Sonnet 5.6: which to upgrade to, and is Fable 5.2 still worth it?",
+    "description": "Same prices, much higher independent scores. Effort-level costs, where Fable and GPT-6.3 Astra still fit, and the safeguards and retention terms to check first.",
+    "published": "2026-12-22",
+    "models": [
+      "Claude Opus 5.6",
+      "Claude Sonnet 5.6",
+      "Claude Fable 5.2",
+      "GPT-6.3 Astra",
+      "Gemini Helium"
+    ],
+    "sections": [
+      {
+        "heading": "What changed, and what did not",
+        "paragraphs": [
+          "Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6 on December 21 as direct replacements for the 5.5 models. List prices are unchanged: Opus 5.6 costs $4 per million input tokens and $20 per million output tokens, with $0.20 cache reads, and Sonnet 5.6 costs $2 and $10, with $0.10 cache reads. Both keep a 1M-token context window and five effort levels, from low to max. Batch processing still halves token prices.",
+          "The practical question is therefore not whether the new models are cheaper per token; they are not. It is whether they finish your tasks for less money and with fewer errors, and whether anything in your workload now gets redirected or blocked. Independent results from Artificial Analysis answer the first part fairly clearly. Anthropic's own documentation answers the second, and it contains more caveats than the headline scores suggest."
+        ]
+      },
+      {
+        "heading": "The independent numbers: effort level matters more than model name",
+        "paragraphs": [
+          "On Artificial Analysis Intelligence Index v5.1, which the evaluator introduced on December 18 with a harder physics benchmark and scores about three points lower than v5.0.2, Opus 5.6 at max effort scores 65. That is first overall, three points above Claude Fable 5.2 (62) and ten points above Opus 5.5 (55). Sonnet 5.6 at max effort scores 59, seven points above Sonnet 5.5 and level with Gemini 4 Neon.",
+          "The more useful figures are cost per evaluated task, because they combine token prices with how many tokens each setting actually burns. Artificial Analysis measured Opus 5.6 at low effort scoring 59 for about $1.42 per task, against $12.22 for Opus 5.5 at max effort, which scored 55. Opus 5.6 at xhigh scored 62 for about $3.35, the same score Fable 5.2 reaches at max effort for $32.63. Sonnet 5.6 at xhigh scored 57 for about $2.80, and at high effort 54 for about $1.40. The evaluator notes that the savings come from fewer tokens per task, not from any price change.",
+          "Two caveats apply. First, these are averages across nine evaluations, not a forecast for your prompts. Second, max effort is still token-hungry: Artificial Analysis records about 199,000 output tokens per task for Opus 5.6 at max, so the cheap results come from the lower settings."
+        ]
+      },
+      {
+        "heading": "Opus 5.6 against Fable 5.2 and GPT-6.3 Astra",
+        "paragraphs": [
+          "Opus 5.6 sets the top independent scores on Terminal-Bench 4.1 (73%), FrontierCode-AA 2.0 (51%) and AutomationBench-AA (92%). In Claude Code it scores 60 on the Artificial Analysis Coding Agent Index, one point ahead of Gemini 4 Neon in Antigravity CLI and two points above Opus 5.5. For agentic coding and business-workflow automation, it is now the default choice to beat.",
+          "It does not lead everywhere. GPT-6.3 Astra, which scores 61 overall at $8.06 per task, still leads Terminal-Bench-Science (83% against 78%) and narrowly leads FrontierPhysics (35.2% against 34%). Teams running scientific or physics research agents on Astra have less reason to switch than coding teams do. Astra also keeps direct audio input and video understanding, which the Claude models do not offer.",
+          "Fable 5.2 is the harder case. At $8 and $40 per million tokens, and with Opus 5.6 at xhigh matching its top score for about a tenth of the measured task cost, Fable now needs a specific, tested reason: a workload where it clearly outperforms on your own evaluations. On the independent evidence available, it is no longer the safe default for the hardest problems.",
+          "On factual reliability, Opus 5.6 improves sharply. Its AA-Omniscience hallucination rate fell to 31% from 50% for Opus 5.5, with accuracy up ten points to 76%. Sonnet 5.6 fell to 35% from 43%. Both remain far from zero, so retrieval and citation checks are still needed for factual work."
+        ]
+      },
+      {
+        "heading": "Sonnet 5.6: when half the token price is enough",
+        "paragraphs": [
+          "Sonnet 5.6 at xhigh beats Opus 5.5 at max on the independent index for under a quarter of the task cost. For most teams that were running Opus 5.5 for routine production coding or document work, Sonnet 5.6 is the first model to test, not Opus 5.6.",
+          "Its weak spot is the middle of the price range. Artificial Analysis places Sonnet 5.6 at high effort on the intelligence-versus-cost frontier, but finds GPT-6.2 Sol overshadows it at lower settings and Opus 5.6 overshadows it at higher ones. For very high-volume work where a score in the low 50s is enough, Gemini Helium is the other comparison: it scores 55 at xhigh for about $3.80 per task at $1.50 and $7.50 token prices, though its hallucination rate rose sharply versus Gemini 4 Hydrogen.",
+          "Anthropic also says Sonnet 5.6 costs around 10% more than Sonnet 5.5 at default effort in Claude Code because it pulls more tools into context, and recommends low effort for cost-sensitive use. Its other headline examples, such as finding 94% of planted errors in a 540-page document audit, are vendor-reported and not independently replicated."
+        ]
+      },
+      {
+        "heading": "Where the upgrade can hurt",
+        "paragraphs": [
+          "The improvements are not uniform. Both models scored lower than their predecessors on AA-Briefcase, the evaluator's agentic knowledge-work test: Opus 5.6 reached 1,758 Elo against 1,789 for Opus 5.5, and Sonnet 5.6 reached 1,732 against 1,804. On GDP.pdf, Opus 5.6 improved slightly while Sonnet 5.6 fell from 44% to 39% all-pass. Teams whose main workload is reports, analysis memos or document extraction should test before switching.",
+          "Thinking is now always on for both models, and API requests that disable it return an error. Anthropic advises current Sonnet 5.5 users who run without thinking to set effort to low and raise max_tokens. That is a breaking change for latency-sensitive integrations.",
+          "New classifiers redirect some requests to older models. Biology requests blocked on Opus 5.6 go to Opus 5, and on Sonnet 5.6 to Sonnet 5.5. Most research on cryptography, number theory, complexity theory and quantum algorithms is redirected to the 5.5 models, and Opus 5.6 also redirects LLM pretraining research to Opus 5.5. Anthropic says the classifiers are deliberately conservative and will catch some unrelated work. Developers using the API must enable this fallback behaviour themselves; it is automatic only in Anthropic's apps.",
+          "Finally, self-serve Claude Platform customers get Opus 5.6 with 30-day data retention; zero data retention requires an enterprise arrangement under Anthropic's Enterprise Frontier Safeguards programme. If your contracts require zero retention, check this before moving traffic."
+        ]
+      },
+      {
+        "heading": "A practical migration plan",
+        "paragraphs": [
+          "Because prices did not change, the upgrade decision is mostly about testing effort settings rather than budgeting for a new rate card."
+        ],
+        "bullets": [
+          "Move Opus 5.5 coding and automation workloads to Opus 5.6 at low or medium effort first, then raise effort only where your pass rate demands it.",
+          "Test Sonnet 5.6 at high or xhigh as a replacement for Opus 5.5 on routine production work before paying Opus rates.",
+          "Re-justify every Fable 5.2 workload against Opus 5.6 at xhigh on your own task set.",
+          "Keep GPT-6.3 Astra for science and physics agents, and for audio or video input, until your own tests say otherwise.",
+          "Remove any code that disables thinking, enable API fallback handling, and run a sample of biology, cryptography or ML-research prompts to measure redirect rates.",
+          "Confirm data-retention terms before routing regulated or contract-bound data to Opus 5.6."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Anthropic: Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+      },
+      {
+        "label": "Artificial Analysis: Claude Opus 5.6 takes the #1 spot on the Intelligence Index",
+        "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6"
+      },
+      {
+        "label": "Artificial Analysis: Announcing Intelligence Index v5.1",
+        "url": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1"
+      },
+      {
+        "label": "Artificial Analysis: Gemini Helium matches Claude Opus 5.5 at about a third of its cost per task",
+        "url": "https://artificialanalysis.ai/articles/gemini-helium"
+      },
+      {
+        "label": "Claude Platform Docs: Pricing",
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing"
+      }
+    ]
   }
 ]
