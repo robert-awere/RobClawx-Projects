@@ -1,0 +1,43 @@
+name: Frontier AI checks
+
+on:
+  pull_request:
+    paths:
+      - 'frontierai-directory/**'
+      - '.github/workflows/frontier-ai.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'frontierai-directory/**'
+      - '.github/workflows/frontier-ai.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontierai-directory
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: frontierai-directory/.nvmrc
+          cache: npm
+          cache-dependency-path: frontierai-directory/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - name: Check committed article pages and search files
+        run: |
+          changes="$(git status --porcelain -- public/articles public/robots.txt public/sitemap.xml)"
+          if [ -n "$changes" ]; then
+            echo "Run npm run build and commit the regenerated public files."
+            echo "$changes"
+            exit 1
+          fi
