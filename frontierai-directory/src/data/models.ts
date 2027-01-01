@@ -33,7 +33,7 @@ export const CATEGORY_LABELS: Record<Category, string> = {
   audio: 'Audio & Speech',
 };
 
-export const LAST_UPDATED = '2026-12-22';
+export const LAST_UPDATED = '2027-01-01';
 
 export const MODELS: AIModel[] = [
   // ── Anthropic ───────────────────────────────────────────
@@ -199,24 +199,6 @@ export const MODELS: AIModel[] = [
     website: 'https://developers.openai.com/api/docs/models/gpt-6-luna',
     hot: true,
   },
-  {
-    id: 'gpt-5-nano',
-    name: 'GPT-5 nano',
-    provider: 'OpenAI',
-    providerColor: '#0d8a6a',
-    category: ['language'],
-    openWeight: false,
-    released: '2025-11',
-    context: 400000,
-    pricing: { input: 0.05, output: 0.4 },
-    tagline: 'Deprecated routing model; migrate to GPT-6 Luna',
-    description:
-      'A very low-cost, high-throughput small model for classification, extraction, and first-pass screening. OpenAI has deprecated it: API shutdown is December 11, 2026, with GPT-6 Luna as the recommended replacement. New routing work should start on Luna.',
-    strengths: ['Extremely low cost', 'Extremely low latency', 'Built for large batch workloads'],
-    weaknesses: ['Deprecated; API shutdown December 11, 2026', 'Limited complex reasoning', 'Not suited to long-horizon agent tasks'],
-    bestFor: ['Classification', 'Intent detection', 'Routing', 'High-frequency calls'],
-    website: 'https://developers.openai.com/api/docs/deprecations',
-  },
 
   // ── Google ──────────────────────────────────────────────
   {
@@ -232,9 +214,9 @@ export const MODELS: AIModel[] = [
     pricing: { input: 3, output: 15 },
     tagline: 'Google\'s fastest frontier-class route for complex production work',
     description:
-      'Google\'s November model sits between Helium and Carbon with text, image, video, audio, and PDF input, four effort levels, and $3/$15 pricing. Independent Artificial Analysis testing scores xhigh at 59 on Intelligence Index v5.1, level with Claude Sonnet 5.6 and four points above Carbon, at $7.52 per evaluated task. Neon used more output tokens than Carbon, so its advantage comes from lower rates and faster generation rather than token efficiency.',
+      'Google\'s November model sits between Helium and Carbon with text, image, video, audio, and PDF input, four effort levels, and $3/$15 pricing. Independent Artificial Analysis testing scores xhigh at 59 on Intelligence Index v5.1.1, level with Claude Sonnet 5.6 and four points above Carbon, at $10.79 per evaluated task. Neon used more output tokens than Carbon, so its advantage comes from lower rates and faster generation rather than token efficiency.',
     strengths: ['AA Intelligence Index v5.1 score of 59', 'AA Coding Agent Index score of 59', 'About 110 output tokens per second in independent testing', '1M multimodal context'],
-    weaknesses: ['Xhigh averaged $7.52 per AA v5.1 task', 'Sonnet 5.6 matches its AA score at lower token rates', 'Used about 15% more output tokens than Carbon', 'Closed model on paid Google tiers'],
+    weaknesses: ['Xhigh averaged $10.79 per AA v5.1.1 task', 'Sonnet 5.6 matches its AA score at lower token rates; Grok 5 beta scores higher at about 28% of the task cost', 'Used about 15% more output tokens than Carbon', 'Closed model on paid Google tiers'],
     bestFor: ['Complex production coding', 'Professional spreadsheet and document work', 'Scientific workflows', 'High-frequency multimodal agents'],
     benchmark: { label: 'AA Intelligence Index v5.1', score: '59' },
     website: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/',
@@ -333,12 +315,12 @@ export const MODELS: AIModel[] = [
     openWeight: false,
     released: '2026-09',
     context: 1000000,
-    pricing: { input: 0.75, output: 3.75 },
-    tagline: 'Frontier-adjacent intelligence at Flash pricing',
+    pricing: { input: 1.5, output: 7.5 },
+    tagline: 'Fast Gemini agent model, now at Helium\'s price after the January increase',
     description:
-      'Google\'s September workhorse supersedes 3.7 Flash at the same introductory $0.75/$3.75 rate. Independent Artificial Analysis testing scores high effort at 59, up three points, with roughly 300 output tokens per second. Google says the gains concentrate in coding and long-horizon agents, but higher effort can consume more tokens.',
-    strengths: ['AA Intelligence Index 59', '1M multimodal context', 'Low introductory price', 'About 300 output tokens per second in independent testing'],
-    weaknesses: ['Price doubles January 1, 2027', 'Higher effort can erase some task-level savings', 'Google\'s launch benchmark comparisons are vendor-reported'],
+      'Google\'s September workhorse superseded 3.7 Flash at an introductory $0.75/$3.75 rate, which doubled on January 1, 2027 to $1.50/$7.50, with cache reads rising to $0.15. Independent Artificial Analysis testing scored high effort at 59 on an earlier index version, with roughly 300 output tokens per second. It now costs the same per token as Gemini Helium, which has half-price cache reads, so new work should test Helium first.',
+    strengths: ['AA Intelligence Index 59 (pre-v5 index)', '1M multimodal context', 'About 300 output tokens per second in independent testing', 'Free tier remains available'],
+    weaknesses: ['Paid rates doubled to $1.50/$7.50 on January 1, 2027', 'Same token price as Gemini Helium, whose cache reads cost half as much', 'Higher effort can erase some task-level savings', 'Google\'s launch benchmark comparisons are vendor-reported'],
     bestFor: ['Agentic coding at scale', 'Document and media pipelines', 'High-volume production agents'],
     benchmark: { label: 'AA Intelligence Index', score: '59' },
     website: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/',
@@ -365,6 +347,28 @@ export const MODELS: AIModel[] = [
 
   // ── xAI / SpaceXAI ──────────────────────────────────────
   {
+    id: 'grok-5',
+    name: 'Grok 5',
+    provider: 'xAI (SpaceXAI)',
+    providerColor: '#3f3f46',
+    category: ['language', 'reasoning', 'coding', 'multimodal'],
+    openWeight: false,
+    released: '2026-12',
+    context: 576000,
+    contextLabel: '576K',
+    pricing: { input: 2, output: 6 },
+    params: '1.8T looped transformer',
+    tagline: 'Fourth-best independent intelligence at Grok 4.7 prices, in limited beta',
+    description:
+      'SpaceX\'s December 31 beta is a 1.8T-parameter looped transformer with text and image input, a 576K context window, and four effort levels. Independent Artificial Analysis testing scores high and max effort at 60 on Intelligence Index v5.1.1, fourth behind Opus 5.6, Fable 5.2 and GPT-6.3 Astra, with high costing $2.98 per task. It keeps Grok 4.7\'s $2/$6 list rate, halved during the beta, but API access is limited to selected enterprise teams.',
+    strengths: ['AA Intelligence Index v5.1.1 score of 60 (#4)', '#1 on AA-Briefcase knowledge work at 1822 Elo', '6% AA-Omniscience hallucination rate', '$2/$6 list pricing with 50% off during the beta'],
+    weaknesses: ['API limited to selected enterprise teams during the beta', 'Opus 5.6 high scores 61 for $2.20 per AA task, above Grok 5 high at $2.98', '576K context trails 1M rivals; rates double at 256K prompt tokens', 'SpaceX and Tesla engineering benchmark wins are vendor-reported'],
+    bestFor: ['Professional knowledge work', 'Terminal and engineering agents', 'Scientific computing tasks', 'Cost-sensitive frontier workloads'],
+    benchmark: { label: 'AA Intelligence Index v5.1.1', score: '60 (#4)' },
+    website: 'https://docs.grok.com/developers/grok-5-beta',
+    hot: true,
+  },
+  {
     id: 'grok-4-7',
     name: 'Grok 4.7',
     provider: 'xAI (SpaceXAI)',
@@ -378,7 +382,7 @@ export const MODELS: AIModel[] = [
     description:
       'SpaceXAI\'s September flagship replaces 4.6 at the same $2/$6 short-context rate. Independent Artificial Analysis testing scores it 46 on Intelligence Index v4.3.2 and 56 on the Coding Agent Index, with large gains in coding and professional knowledge work. Those gains require heavy token use at xhigh effort, and prompts at or above 200K tokens cost $4/$12.',
     strengths: ['AA Coding Agent Index 56', 'Strong agentic knowledge work', '$2/$6 short-context pricing', 'Four reasoning-effort levels'],
-    weaknesses: ['500K context trails 1M rivals', 'xhigh used about 81K output tokens per AA Intelligence task', 'Long-context rates double at 200K prompt tokens'],
+    weaknesses: ['Grok 5 beta scores about 25 points higher on AA v5.1.1 at the same list price', '500K context trails 1M rivals', 'xhigh used about 81K output tokens per AA Intelligence task', 'Long-context rates double at 200K prompt tokens'],
     bestFor: ['Cost-efficient coding agents', 'Professional document work', 'Long-running engineering tasks'],
     benchmark: { label: 'AA Intelligence Index v4.3.2', score: '46' },
     website: 'https://x.ai/news/grok-4-7',
@@ -386,6 +390,27 @@ export const MODELS: AIModel[] = [
   },
 
   // ── Moonshot ────────────────────────────────────────────
+  {
+    id: 'kimi-k3-2-flash',
+    name: 'Kimi K3.2 Flash',
+    provider: 'Moonshot AI',
+    providerColor: '#52525b',
+    category: ['language', 'reasoning', 'coding', 'multimodal'],
+    openWeight: false,
+    released: '2026-12',
+    context: 1000000,
+    contextLabel: '1M',
+    pricing: { input: 0.3, output: 1.2 },
+    tagline: 'Kimi K3.1 Pro-level scores at DeepSeek Flash token prices, with heavy token use',
+    description:
+      'Moonshot\'s December 22 speed-focused model has a 1M context window, image and video input, and $0.30/$1.20 API pricing with $0.006 cache reads. Independent Artificial Analysis testing scores max effort at 44 on Intelligence Index v5.1.1, one point above Kimi K3.1 Pro and four above DeepSeek V4.1 Flash at the same token price, for about $1.13 per task. Max effort used nearly 300K output tokens per task, and weights are promised but not yet published.',
+    strengths: ['AA Intelligence Index v5.1.1 score of 44 at max effort', '$0.30/$1.20 with $0.006 cache reads', '1M context with image and video input', 'Five effort levels, from low (28) to max (44)'],
+    weaknesses: ['Nearly 300K output tokens per AA task at max effort', 'Weights and license not yet published', 'Moonshot says it over-explains and can act outside task scope', 'Vendor benchmark chart needs independent replication'],
+    bestFor: ['Parallel coding subagents', 'Document extraction and classification', 'Browser-use automation', 'Low-cost long-context analysis'],
+    benchmark: { label: 'AA Intelligence Index v5.1.1', score: '44 (max)' },
+    website: 'https://www.kimi.ai/blog/kimi-k3-2-flash',
+    hot: true,
+  },
   {
     id: 'kimi-k3-1-pro',
     name: 'Kimi K3.1 Pro',
@@ -1186,12 +1211,12 @@ export const MODELS: AIModel[] = [
     openWeight: false,
     released: '2026-09',
     context: 8192,
-    pricing: { input: 0.5, output: 9 },
+    pricing: { input: 1, output: 18 },
     tagline: 'Studio-grade voice design with a high-volume sibling',
     description:
-      'Google\'s creative speech family adds prompt-designed voices, 30-second consent-verified voice replication, line-level performance direction, and long-form two-speaker output. Google reports a leading 71.4 on Hume AI\'s Voice Design Benchmark and says both variants lead broader quality measures; those launch claims should still be tested on each language and voice. Introductory pricing doubles January 1, 2027.',
+      'Google\'s creative speech family adds prompt-designed voices, 30-second consent-verified voice replication, line-level performance direction, and long-form two-speaker output. Google reports a leading 71.4 on Hume AI\'s Voice Design Benchmark and says both variants lead broader quality measures; those launch claims should still be tested on each language and voice. Introductory pricing ended December 31: Flash TTS now costs $1 per million text input tokens and $18 per million audio output tokens.',
     strengths: ['Google-reported #1 Hume Voice Design score', '100+ languages and dialects', 'Long-form two-speaker generation', 'Consent checks and SynthID watermarking'],
-    weaknesses: ['Proprietary API only', 'Pricing doubles January 1, 2027', '8K input context', 'Voice quality varies by language and use case'],
+    weaknesses: ['Proprietary API only', 'Paid rates doubled on January 1, 2027', '8K input context', 'Voice quality varies by language and use case'],
     bestFor: ['Audiobooks and podcasts', 'Character and brand voices', 'Multilingual dubbing', 'Directed dialogue'],
     benchmark: { label: 'Hume Voice Design (Google-reported)', score: '71.4 (#1)' },
     website: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-8-text-to-speech',

@@ -1619,5 +1619,108 @@
         "url": "https://platform.claude.com/docs/en/about-claude/pricing"
       }
     ]
+  },
+  {
+    "slug": "grok-5-beta-vs-claude-opus-5-6-cost-per-task",
+    "title": "Grok 5 beta vs Claude Opus 5.6: cost per task, access limits and where it wins",
+    "description": "Grok 5 scores 60 on Artificial Analysis at $2.98 a task, but Opus 5.6 scores higher for less. Where Grok still leads, what the beta limits, and who should apply.",
+    "published": "2027-01-01",
+    "models": [
+      "Grok 5",
+      "Claude Opus 5.6",
+      "GPT-6.3 Astra",
+      "Claude Sonnet 5.6",
+      "Gemini 4 Neon",
+      "Grok 4.7"
+    ],
+    "sections": [
+      {
+        "heading": "What SpaceX actually shipped",
+        "paragraphs": [
+          "SpaceX released Grok 5 in beta on December 31. The company describes it as a 1.8-trillion-parameter looped transformer trained on 100 trillion tokens, aimed at coding, engineering and knowledge work. Those architecture and training figures are SpaceX's own and have not been independently checked.",
+          "The developer guide is more useful for planning. The API model name is grok-5-beta. It accepts text and images and returns text. The context window is 576,000 tokens, shared between input and output, and the default output cap is 128,000 tokens including reasoning and tool calls. There are four effort levels: low, medium, high and max, with medium as the default. It runs on the Responses API with function calling, web search, X search and code execution, and it rejects requests that ask for more than one sample.",
+          "List pricing matches Grok 4.7: $2 per million input tokens, $6 per million output tokens and $0.20 for cached input. Once a prompt reaches 256,000 tokens, every token in that request is billed at double those rates. During the beta SpaceX charges half the list price. The catch is access: the API is limited to selected enterprise teams, and teams without access will not see the model. Digital Trends reports that consumers need an invitation or the Ultra plan, which it puts at $200 a month. SpaceX has not given a date for wider availability."
+        ]
+      },
+      {
+        "heading": "The independent numbers",
+        "paragraphs": [
+          "Artificial Analysis scores Grok 5 at 60 on its Intelligence Index v5.1.1 at both high and max effort, 57 at medium and 48 at low. That places it fourth, behind Claude Opus 5.6 (65), Claude Fable 5.2 (62) and GPT-6.3 Astra (61), and one point ahead of Claude Sonnet 5.6 and Gemini 4 Neon. It is also a large step from Grok 4.7: the evaluator says Grok 5 scores 20 to 26 points higher at low, high and each model's top effort level, for between 52% and 89% less per task.",
+          "Cost per task is where effort choice matters. Artificial Analysis puts high effort at $2.98 per task and max at $6.97 for the same rounded score. Secondary reporting of the same data puts medium at about $1.76 and low at about $0.47, and notes that most of the extra cost at max came from re-reading cached input rather than from reasoning tokens. In practice, there is little reason to run Grok 5 at max on a workload resembling the index.",
+          "Some component results stand out. Grok 5 at max ranks first on AA-Briefcase, the evaluator's agentic knowledge-work test, at 1,822 Elo. It scores 79% on Terminal-Bench-Science and 68% on Terminal-Bench 4.1, up from 13% and 25% for Grok 4.7 at xhigh. Its AA-Omniscience hallucination rate of 6% is one of the lowest the evaluator has recorded. Astra still leads clearly on HLE-Diamond, a hard reasoning test, where secondary reporting of the Artificial Analysis data shows 73.9% for Astra against about 60% for Grok 5."
+        ]
+      },
+      {
+        "heading": "Grok 5 against Opus 5.6 at matched effort",
+        "paragraphs": [
+          "The headline comparison favours Anthropic. On the same index, Opus 5.6 at high effort scores 61 for $2.20 per task. That is one point above Grok 5's best score, at about 26% lower cost. Opus 5.6 at medium scores 59 for $1.62, against Grok 5 medium at 57 for roughly $1.76. Opus at xhigh reaches 62 for $3.48. Only at low effort is Grok 5 cheaper, at about $0.47 against $1.44, and there it scores 48 against Opus's 59. At medium and high effort, Opus 5.6 scores higher and costs less per task, even though its list price of $4 and $20 is two to more than three times Grok's.",
+          "That gap comes from how many tokens each model spends per task, not from rate cards. Grok 5 used about 43,100 output tokens per task at high and 73,600 at max, and secondary analysis of the Artificial Analysis cost breakdown attributes most of its task cost to reading cached context. Cheap tokens do not guarantee cheap tasks.",
+          "The beta discount changes the arithmetic for teams that get access. The Artificial Analysis costs above use list rates. The beta halves input, cached-input and output rates, so a Grok 5 high-effort task on the same token profile would cost roughly $1.50, below Opus 5.6 at high. That advantage lasts only as long as the beta, and SpaceX says 1M-token long context will cost three times the standard price once the beta ends."
+        ]
+      },
+      {
+        "heading": "Where Grok 5 is the better value",
+        "paragraphs": [
+          "Against most of the field, Grok 5 is strong on price and performance. GPT-6.3 Astra at max scores 61 for $9.33 per task; Grok 5 at high comes within a point for about a third of that. Gemini 4 Neon at xhigh scores 59 for $10.79, so Grok 5 high scores one point more for about 28% of the cost. Claude Sonnet 5.6 at xhigh scores 57 for $2.84, three points below Grok 5 high for a similar task cost.",
+          "SpaceX's own charts claim larger savings. It reports $4.27 per task for Grok 5 on its CodeBench 4.1 coding test against $15.62 for Opus 5.6, and $7.93 on AA-Briefcase against $22.29 for Opus 5.6 and $17.58 for GPT-6.3 Astra. These are vendor-reported figures. SpaceX does not state the agent harness, run dates or whether the beta discount was applied, so they should not be compared directly with the independent index costs above. The SpaceX GNC and TeslaBench results are internal evaluations and cannot be independently checked."
+        ]
+      },
+      {
+        "heading": "Limitations to check before you apply",
+        "paragraphs": [
+          "Several constraints matter more than the score for production teams."
+        ],
+        "bullets": [
+          "Availability: API access is limited to selected enterprise teams, with no stated general-availability date or SLA.",
+          "Context: the documented window is 576K tokens, while Artificial Analysis lists 500K. Both are smaller than the 1M windows of Opus 5.6, Astra and Neon.",
+          "Long prompts: requests at or above 256K prompt tokens are billed at $4/$12 list, and post-beta 1M context is priced at three times standard rates.",
+          "Pricing after the beta: budgets built on the 50% discount will roughly double when the beta ends.",
+          "API shape: Responses API only, no n greater than 1, and SpaceX asks developers to pass encrypted reasoning items back unchanged in multi-turn use.",
+          "Evidence: SpaceX promises a model card with fuller safety detail but has not yet published it."
+        ]
+      },
+      {
+        "heading": "Who should use which model",
+        "paragraphs": [
+          "If you already run Claude Opus 5.6 at medium or high effort, Grok 5 gives no independent reason to switch: Opus scores higher for less per task at list prices. Keep Opus as the default for difficult coding and agent work.",
+          "Grok 5 is worth a beta application if your workload resembles AA-Briefcase-style knowledge work, terminal-heavy engineering or scientific computing, or if factual reliability matters and its 6% hallucination rate holds on your own data. Teams now paying for GPT-6.3 Astra at max or Gemini 4 Neon at xhigh have the clearest case to test it, since Grok 5 high comes within a point of Astra and beats Neon at roughly a third of the task cost or less. Keep Astra for hard reasoning, physics and audio or video input.",
+          "Whatever you test, run Grok 5 at high rather than max, log tokens per task instead of relying on the rate card, and price the result at list rates, not the beta discount."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "SpaceX: Introducing Grok 5",
+        "url": "https://spacexsi.com/news/grok-5"
+      },
+      {
+        "label": "Grok developer docs: Grok 5 Beta",
+        "url": "https://docs.grok.com/developers/grok-5-beta"
+      },
+      {
+        "label": "Artificial Analysis: Grok 5 scores 60 on the Intelligence Index",
+        "url": "https://artificialanalysis.ai/articles/grok-5"
+      },
+      {
+        "label": "Artificial Analysis: Anthropic models, Intelligence Index v5.1.1 results by effort",
+        "url": "https://artificialanalysis.ai/providers/anthropic"
+      },
+      {
+        "label": "Artificial Analysis: LLM leaderboard",
+        "url": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      {
+        "label": "Kingy AI: Grok 5 benchmarks by reasoning effort (secondary report of Artificial Analysis data)",
+        "url": "https://kingy.ai/blog/grok-5-benchmarks-pricing/"
+      },
+      {
+        "label": "Digital Trends: Grok 5 beta access",
+        "url": "https://www.digitaltrends.com/computing/musks-smartest-grok-yet-is-finally-here-but-youll-need-an-invite-or-200-a-month-to-touch-it-for-now/"
+      },
+      {
+        "label": "Data Phoenix: Grok 5 scores 60 at high and max effort",
+        "url": "https://dataphoenix.info/news/grok-5-high-max-effort-intelligence-index-cost"
+      }
+    ]
   }
 ]
