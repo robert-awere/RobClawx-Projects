@@ -68,7 +68,11 @@ for (const article of articles) {
 const indexBody = `<p class="eyebrow">Frontier AI</p><h1>Model analysis</h1><p class="dek">Evidence-led comparisons, pricing changes, benchmark interpretation, and practical model selection.</p>${articles.slice().sort((a, b) => b.published.localeCompare(a.published)).map((article) => `<a class="card" href="/articles/${article.slug}/"><h2>${escapeHtml(article.title)}</h2><p>${escapeHtml(article.description)}</p></a>`).join('') || '<p>No articles published yet.</p>'}`
 writeFileSync(join(out, 'index.html'), layout({ title: 'AI model analysis — Frontier AI', description: 'Evidence-led analysis of frontier AI models, pricing, benchmarks, and practical model selection.', canonical: `${site}/articles/`, body: indexBody }))
 
-const urls = [{ path: '/', modified: catalogUpdated }, ...articles.map((article) => ({ path: `/articles/${article.slug}/`, modified: article.updated ?? article.published }))]
-writeFileSync(join(root, 'public/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(({ path, modified }) => `  <url><loc>${site}${path}</loc><lastmod>${modified}</lastmod></url>`).join('\n')}\n</urlset>\n`)
+const urls = [
+  { path: '/', modified: catalogUpdated },
+  { path: '/articles/' },
+  ...articles.map((article) => ({ path: `/articles/${article.slug}/`, modified: article.updated ?? article.published })),
+]
+writeFileSync(join(root, 'public/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(({ path, modified }) => `  <url><loc>${site}${path}</loc>${modified ? `<lastmod>${modified}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`)
 writeFileSync(join(root, 'public/robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`)
 console.log(`Generated ${articles.length} article page${articles.length === 1 ? '' : 's'}`)
